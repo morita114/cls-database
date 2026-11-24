@@ -15,13 +15,32 @@ BOLD='\033[1m'
 NC='\033[0m'
 
 # Environment variables
-PHP_VERSION="8.3"
 MYSQL_ROOT_PASSWORD="password"
 DB_NAME="testdb"            # MySQL test database name
 DB_USER="testuser"          # MySQL test user name
 DB_PASSWORD="testpassword"  # Password for the MySQL test user
 # SERVER_NAME="localhost"
 WEB_ROOT="/var/www/html"
+# PHP Version
+if [ -f /etc/os-release ]; then
+    . /etc/os-release
+    case "${ID}-${VERSION_ID}" in
+        ubuntu-20.04)
+            PHP_VERSION="7.4"
+            ;;
+        ubuntu-22.04)
+            PHP_VERSION="8.1"
+            ;;
+        ubuntu-24.04)
+            PHP_VERSION="8.3"
+            ;;
+        *)
+            error "This script does not support this OS. Detected version: ${ID}-${VERSION_ID}"
+            ;;
+    esac
+else
+    error "Cannot determine the OS version. /etc/os-release not found."
+fi
 
 # Helper functions
 info()    { echo -e "${CYAN}[INFO]${NC}  $*"; }
@@ -52,7 +71,7 @@ check_wsl() {
 update_packages() {
     section "Updating packages."
     apt-get update -y
-    apt-get upgrade -y
+    # apt-get upgrade -y
     success "Packages updated successfully."
 }
 
