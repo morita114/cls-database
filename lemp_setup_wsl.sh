@@ -300,9 +300,9 @@ generate_lemp_start() {
     cat > "${AUTOSTART}" <<STARTEOF
 #!/bin/bash
 # Start LEMP stack services.
-service mysql          start 2>/dev/null
-service php${PHP_VERSION}-fpm  start 2>/dev/null
-service nginx          start 2>/dev/null
+service mysql start
+service php${PHP_VERSION}-fpm start
+service nginx start
 echo "LEMP stack services started."
 STARTEOF
 
